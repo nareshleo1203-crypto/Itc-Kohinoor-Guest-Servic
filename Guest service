@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITC Kohinoor - Guest Service Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🏨 ITC KOHINOOR</h1>
+    <p>Smart Guest Service Portal</p>
+    <p>Your Comfort, Just One Scan Away</p>
+</header>
+
+<section class="services">
+
+    <div class="card">
+        <h2>🧹 Housekeeping</h2>
+        <p>Request room services instantly</p>
+        <button onclick="showService('Housekeeping')">View Services</button>
+    </div>
+
+    <div class="card">
+        <h2>🍽️ Food & Beverages</h2>
+        <p>Order your favourite food and drinks</p>
+        <button onclick="showService('Food')">View Menu</button>
+    </div>
+
+    <div class="card">
+        <h2>🚕 Travel Services</h2>
+        <p>Cab and transportation assistance</p>
+        <button onclick="showService('Travel')">View Services</button>
+    </div>
+
+    <div class="card">
+        <h2>📞 Guest Assistance</h2>
+        <p>Need help? Contact hotel support</p>
+        <button onclick="showService('Help')">Get Help</button>
+    </div>
+
+</section>
+
+<div id="serviceBox" class="service-box">
+    <h2 id="title"></h2>
+    <ul id="options"></ul>
+</div>
+
+<footer>
+    <p>© 2026 ITC Kohinoor | Digital Guest Experience</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #333;
+}
+
+header {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+    margin: 5px;
+}
+
+.services {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    margin: 15px 0;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin-bottom: 15px;
+}
+
+button {
+    background: #b8860b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8b6508;
+}
+
+.service-box {
+    display: none;
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.service-box h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    background: #eee;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+
+}
+function showService(service) {
+
+    let title = document.getElementById("title");
+    let options = document.getElementById("options");
+    let box = document.getElementById("serviceBox");
+
+    box.style.display = "block";
+    options.innerHTML = "";
+
+    if (service === "Housekeeping") {
+
+        title.innerHTML = "🧹 Housekeeping Services";
+
+        let items = [
+            "Extra Towels",
+            "Extra Pillows",
+            "Room Cleaning",
+            "Bedsheet Change",
+            "Water Bottles",
+            "Toiletries Kit",
+            "Laundry Service"
+        ];
+
+        items.forEach(item => {
+            options.innerHTML += `<li>${item}</li>`;
+        });
+
+    } 
+    
+    else if (service === "Food") {
+
+        title.innerHTML = "🍽️ Food & Beverages Menu";
+
+        let items = [
+            "Chicken Biryani",
+            "Veg Biryani",
+            "Curd Rice",
+            "Coffee",
+            "Tea",
+            "Fresh Juice",
+            "Snacks"
+        ];
+
+        items.forEach(item => {
+            options.innerHTML += `<li>${item}</li>`;
+        });
+
+    } 
+    
+    else if (service === "Travel") {
+
+        title.innerHTML = "🚕 Travel Services";
+
+        let items = [
+            "Cab Service",
+            "Airport Pickup",
+            "Railway Station Drop",
+            "Local Sightseeing",
+            "Car Rental"
+        ];
+
+        items.forEach(item => {
+            options.innerHTML += `<li>${item}</li>`;
+        });
+
+    } 
+    
+    else if (service === "Help") {
+
+        title.innerHTML = "📞 Guest Assistance";
+
+        let items = [
+            "Call Reception",
+            "Emergency Help",
+            "Feedback"
+        ];
+
+        items.forEach(item => {
+            options.innerHTML += `<li>${item}</li>`;
+        });
+
+    }
+
+    box.scrollIntoView({behavior:"smooth"});
+}
